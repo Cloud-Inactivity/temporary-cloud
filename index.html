@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1020">
+<meta name="description" content="Curated privacy and security guide for temporary file transfer and sharing tools. 12 services, 4 groups, evidence labels, comparisons, official guides, and practical recommendations.">
+<title>Private Temporary File Transfer — Curated Security Guide</title>
+<style>
+:root{
+  --bg:#070b14; --panel:#0d1424; --panel2:#111a2e; --panel3:#0a1020;
+  --text:#edf2ff; --muted:#a7b0c7; --faint:#6f7891; --line:rgba(255,255,255,.09);
+  --accent:#7c9cff; --accent2:#64e4c2; --warn:#ffc86b; --danger:#ff7e9d; --good:#65e6b5;
+  --shadow:0 18px 50px rgba(0,0,0,.28); --radius:22px; --radius2:16px;
+  --max:1260px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);background:
+ radial-gradient(circle at 15% -5%,rgba(124,156,255,.16),transparent 36%),
+ radial-gradient(circle at 90% 5%,rgba(100,228,194,.10),transparent 30%),
+ var(--bg);line-height:1.55}
+a{color:inherit}
+button,input,select{font:inherit}
+.container{width:min(var(--max),calc(100% - 32px));margin:0 auto}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(7,11,20,.78);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;letter-spacing:-.02em}
+.logo{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 8px 28px rgba(124,156,255,.28);position:relative}
+.logo:before{content:"";position:absolute;inset:8px;border:2px solid #08101e;border-radius:8px;transform:rotate(45deg)}
+.navlinks{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.navlinks a,.navlinks button{padding:8px 11px;border-radius:10px;color:var(--muted);text-decoration:none;background:transparent;border:0;cursor:pointer}
+.navlinks a:hover,.navlinks button:hover{background:rgba(255,255,255,.05);color:var(--text)}
+.hero{padding:64px 0 30px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid var(--line);background:rgba(255,255,255,.035);border-radius:999px;color:#c7d0e8;font-size:.82rem}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--good);box-shadow:0 0 0 5px rgba(101,230,181,.08)}
+h1{font-size:clamp(2.6rem,6vw,5.4rem);line-height:.98;letter-spacing:-.055em;max-width:920px;margin:18px 0 18px}
+.hero p{max-width:860px;color:var(--muted);font-size:1.12rem;margin:0}
+.hero-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:18px;margin-top:28px}
+.hero-card,.score-card,.group-card,.service-card,.note,.compare-wrap,.methodology,.cta{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.018));border:1px solid var(--line);box-shadow:var(--shadow);border-radius:var(--radius)}
+.hero-card{padding:24px}
+.hero-card h2,.score-card h2{margin:0 0 8px;font-size:1.05rem}
+.hero-card p,.score-card p{margin:0;color:var(--muted)}
+.score-card{padding:24px;display:flex;flex-direction:column;justify-content:space-between}
+.score-top{display:flex;align-items:flex-end;justify-content:space-between;gap:15px}
+.score{font-size:3.1rem;line-height:1;font-weight:900;letter-spacing:-.06em;color:var(--good)}
+.score-label{color:var(--muted);font-size:.88rem}
+.badge{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:6px 9px;border-radius:999px;font-size:.75rem;font-weight:800;border:1px solid transparent;white-space:nowrap}
+.badge.good{background:rgba(101,230,181,.1);border-color:rgba(101,230,181,.24);color:#9ff1d0}
+.badge.claim{background:rgba(124,156,255,.1);border-color:rgba(124,156,255,.24);color:#bed0ff}
+.badge.partial{background:rgba(255,200,107,.09);border-color:rgba(255,200,107,.22);color:#ffd88f}
+.badge.fail{background:rgba(255,126,157,.09);border-color:rgba(255,126,157,.22);color:#ffacbe}
+.badge.unknown{background:rgba(167,176,199,.08);border-color:rgba(167,176,199,.16);color:#c4c9d6}
+.section{padding:34px 0}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px}
+.kicker{color:var(--accent2);font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:.72rem}
+.section h2{font-size:clamp(1.7rem,3vw,2.5rem);letter-spacing:-.04em;margin:4px 0 0}
+.section-head p{max-width:670px;color:var(--muted);margin:0}
+.group-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.group-card{padding:22px;position:relative;overflow:hidden}
+.group-card:before{content:"";position:absolute;inset:0 auto auto 0;width:100%;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));opacity:.7}
+.group-number{font-size:.74rem;letter-spacing:.11em;text-transform:uppercase;color:var(--faint);font-weight:800}
+.group-card h3{margin:7px 0 8px;font-size:1.23rem;letter-spacing:-.02em}
+.group-card p{margin:0;color:var(--muted);font-size:.95rem}
+.group-list{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.group-list span{padding:7px 10px;background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:10px;font-size:.82rem;color:#dbe2f3}
+.toolbar{display:grid;grid-template-columns:1.8fr 1fr 1fr;gap:10px;margin-bottom:16px}
+.field{position:relative}
+.field input,.field select{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.045);color:var(--text);outline:0}
+.field input:focus,.field select:focus{border-color:rgba(124,156,255,.55);box-shadow:0 0 0 3px rgba(124,156,255,.1)}
+.field select option{background:#10182b;color:var(--text)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}
+.chip{border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--muted);padding:8px 11px;border-radius:999px;cursor:pointer}
+.chip.active{background:rgba(124,156,255,.12);border-color:rgba(124,156,255,.35);color:#dbe4ff}
+.service-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.service-card{padding:20px;display:flex;flex-direction:column;gap:15px;min-width:0}
+.service-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.service-title{display:flex;gap:11px;min-width:0}
+.service-icon{width:40px;height:40px;flex:0 0 auto;border-radius:12px;background:linear-gradient(145deg,rgba(124,156,255,.18),rgba(100,228,194,.08));border:1px solid var(--line);display:grid;place-items:center;font-weight:900;color:#dce5ff}
+.service-card h3{margin:0;font-size:1.15rem;letter-spacing:-.02em}
+.service-card .url{color:var(--faint);font-size:.78rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:310px}
+.rank{font-size:.8rem;color:var(--faint);font-weight:800}
+.tags{display:flex;gap:7px;flex-wrap:wrap}
+.tag{padding:5px 8px;border-radius:8px;background:rgba(255,255,255,.04);border:1px solid var(--line);font-size:.74rem;color:#cdd5e8}
+.service-summary{color:#d7deee;margin:0;font-size:.93rem}
+.matrix{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.cell{padding:8px 9px;border-radius:10px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.06)}
+.cell small{display:block;color:var(--faint);font-size:.69rem;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
+.cell strong{font-size:.8rem}
+.action-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 11px;border-radius:10px;text-decoration:none;border:1px solid var(--line);background:rgba(255,255,255,.045);color:#dfe6f7;font-size:.82rem;font-weight:750}
+.btn:hover{background:rgba(255,255,255,.075);border-color:rgba(255,255,255,.16)}
+.btn.primary{background:linear-gradient(135deg,rgba(124,156,255,.16),rgba(100,228,194,.08));border-color:rgba(124,156,255,.25)}
+.details{border-top:1px solid var(--line);padding-top:14px}
+.details summary{cursor:pointer;color:#cdd6ea;font-weight:750}
+.details p{color:var(--muted);font-size:.88rem}
+.evidence{display:grid;grid-template-columns:1fr;gap:7px;margin-top:11px}
+.evidence-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:9px 10px;border:1px solid rgba(255,255,255,.06);border-radius:10px;background:rgba(255,255,255,.02)}
+.evidence-row span:first-child{color:#cbd3e4;font-size:.82rem}
+.sources{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.sources a{font-size:.77rem;color:#a9bcff;text-decoration:none}
+.sources a:hover{text-decoration:underline}
+.compare-wrap{overflow:auto}
+.compare{width:100%;border-collapse:collapse;min-width:1020px}
+.compare th,.compare td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+.compare th{font-size:.76rem;text-transform:uppercase;letter-spacing:.06em;color:var(--faint);position:sticky;top:68px;background:#0e1627;z-index:2}
+.compare td{font-size:.83rem;color:#d6deee}
+.compare tr:last-child td{border-bottom:0}
+.compare .svc{font-weight:800;color:#f0f4ff;white-space:nowrap}
+.note{padding:18px;margin-top:15px}
+.note strong{display:block;margin-bottom:5px}
+.note p{margin:0;color:var(--muted);font-size:.9rem}
+.methodology{padding:24px}
+.method-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.method-item{padding:14px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.025)}
+.method-item h3{font-size:.9rem;margin:0 0 6px}.method-item p{margin:0;color:var(--muted);font-size:.82rem}
+.cta{padding:24px;display:flex;align-items:center;justify-content:space-between;gap:16px;background:linear-gradient(135deg,rgba(124,156,255,.09),rgba(100,228,194,.06))}
+.cta h2{margin:0 0 5px}.cta p{margin:0;color:var(--muted)}
+.footer{padding:36px 0 52px;color:var(--faint);font-size:.8rem}.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:18px}.footer a{color:#9fb1f9;text-decoration:none}
+.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:16px}
+.hidden{display:none!important}
+@media(max-width:980px){.hero-grid,.group-grid,.service-grid{grid-template-columns:1fr}.toolbar{grid-template-columns:1fr 1fr}.matrix{grid-template-columns:repeat(2,1fr)}.method-grid{grid-template-columns:1fr 1fr}.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:650px){.container{width:min(var(--max),calc(100% - 20px))}.navlinks a:nth-child(n+4),.navlinks button{display:none}.hero{padding-top:42px}.toolbar{grid-template-columns:1fr}.matrix{grid-template-columns:1fr 1fr}.method-grid,.footer-grid{grid-template-columns:1fr}.section{padding:26px 0}.service-card{padding:16px}.cta{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="container nav">
+    <a class="brand" href="#top"><span class="logo" aria-hidden="true"></span><span>Private Transfer Guide</span></a>
+    <nav class="navlinks" aria-label="Primary">
+      <a href="#groups">Groups</a><a href="#services">Services</a><a href="#compare">Compare</a><a href="#method">Method</a>
+      <button id="themeBtn" type="button">Theme</button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="container">
+    <span class="eyebrow"><span class="dot"></span> Curated for privacy-first temporary file transfer</span>
+    <h1>Temporary file sharing, sorted by <em>trust model</em>.</h1>
+    <p>This guide prioritizes anonymity, minimal data collection, client-side encryption, local control, open-source verification and independent assurance. It deliberately treats marketing claims as claims—not proof.</p>
+    <div class="hero-grid">
+      <div class="hero-card">
+        <h2>How to read this guide</h2>
+        <p>Green is verified or well-supported by official technical documentation. Blue is a provider claim. Amber means partial or limited evidence. Red means the requirement is contradicted or not compatible. Gray means the evidence is not sufficient to call a pass.</p>
+        <div class="tags" style="margin-top:16px"><span class="badge good">PASS</span><span class="badge claim">PROVIDER CLAIM</span><span class="badge partial">PARTIAL</span><span class="badge fail">FAIL</span><span class="badge unknown">UNVERIFIED</span></div>
+      </div>
+      <div class="score-card">
+        <div class="score-top"><div><div class="score">12</div><div class="score-label">curated services</div></div><span class="badge good">4 groups</span></div>
+        <p>Not every service is a fit for every threat model. The ordering favors your strict requirements, not general popularity.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="groups" class="section">
+  <div class="container">
+    <div class="section-head"><div><div class="kicker">The four groups</div><h2>Choose by architecture, not branding.</h2></div><p>Start with the group whose trust model matches the job. The lower the reliance on a hosted operator, the closer the design is to your strict privacy target.</p></div>
+    <div class="group-grid">
+      <article class="group-card"><div class="group-number">Group A</div><h3>Maximum Privacy &amp; User-Controlled</h3><p>Designed to minimize or eliminate third-party infrastructure. Local hosting, direct transfer, Tor, or user-controlled relays reduce operator trust. Best for high-sensitivity transfers where convenience is secondary.</p><div class="group-list"><span>Local control</span><span>Open source</span><span>Strong encryption</span><span>Minimal cloud trust</span></div></article>
+      <article class="group-card"><div class="group-number">Group B</div><h3>Privacy-First Encrypted Temporary Senders</h3><p>Web-friendly temporary sharing with strong client-side encryption and privacy-aware design. More convenient than self-hosting, but the hosted instance still matters for metadata, availability and operational trust.</p><div class="group-list"><span>E2EE/client encryption</span><span>Temporary links</span><span>Low identity friction</span><span>Hosted convenience</span></div></article>
+      <article class="group-card"><div class="group-number">Group C</div><h3>Privacy-Oriented Commercial File Senders</h3><p>Commercial services with meaningful privacy features, useful free tiers, and easier workflows. Their policies and infrastructure still create a larger trust boundary than self-controlled tools.</p><div class="group-list"><span>Easy web use</span><span>Free/freemium</span><span>Privacy controls</span><span>Operator dependency</span></div></article>
+      <article class="group-card"><div class="group-number">Group D</div><h3>Security-Focused Enterprise File Senders</h3><p>Mature commercial platforms emphasizing security operations, compliance, malware controls, auditing and enterprise management. Strong conventional security does not automatically mean anonymity or zero tracking.</p><div class="group-list"><span>Mature controls</span><span>Audits/testing</span><span>Malware defenses</span><span>Lower anonymity</span></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="services" class="section">
+  <div class="container">
+    <div class="section-head"><div><div class="kicker">Curated catalog</div><h2>12 services, ordered by fit.</h2></div><p>Use the filters to narrow the list. “Fit” reflects your stated requirements: privacy, anonymity, no tracking, no unnecessary collection, encryption, open verification, local control and security assurance.</p></div>
+    <div class="toolbar">
+      <div class="field"><input id="search" type="search" placeholder="Search service, feature, group, or warning…" aria-label="Search services"></div>
+      <div class="field"><select id="groupFilter" aria-label="Filter by group"><option value="all">All groups</option><option value="A">A · Maximum Privacy</option><option value="B">B · Privacy-First</option><option value="C">C · Privacy-Oriented Commercial</option><option value="D">D · Security-Focused Enterprise</option></select></div>
+      <div class="field"><select id="fitFilter" aria-label="Filter by fit"><option value="all">All fit levels</option><option value="closest">Closest to requirements</option><option value="strong">Strong / conditional</option><option value="mixed">Mixed / compromise</option></select></div>
+    </div>
+    <div class="chips" aria-label="Quick filters">
+      <button class="chip active" data-chip="all">All</button>
+      <button class="chip" data-chip="no-login">No login</button>
+      <button class="chip" data-chip="e2ee">E2EE / client encryption</button>
+      <button class="chip" data-chip="open">Open source</button>
+      <button class="chip" data-chip="local">Local / self-controlled</button>
+      <button class="chip" data-chip="temporary">Temporary</button>
+      <button class="chip" data-chip="audit">Independent assurance</button>
+    </div>
+    <div id="serviceGrid" class="service-grid"></div>
+    <div id="empty" class="empty hidden">No services match those filters.</div>
+  </div>
+</section>
+
+<section id="compare" class="section">
+  <div class="container">
+    <div class="section-head"><div><div class="kicker">Decision matrix</div><h2>Fast comparison.</h2></div><p>These are deliberately high-signal criteria. For difficult claims, expand the individual service card and open the official documentation.</p></div>
+    <div class="compare-wrap"><table class="compare"><thead><tr><th>Service</th><th>Group</th><th>Login</th><th>Encryption</th><th>Tracking</th><th>Metadata</th><th>Open source</th><th>Local / self-host</th><th>Assurance</th><th>Free</th></tr></thead><tbody id="compareBody"></tbody></table></div>
+    <div class="note"><strong>Critical interpretation</strong><p>“No tracking” is only a pass when evidence supports it. “No metadata” is a much stronger requirement than “encrypted file contents.” A service can hide plaintext files while still retaining IPs, timestamps, file IDs, download counts, device information, or other operational metadata.</p></div>
+  </div>
+</section>
+
+<section id="method" class="section">
+  <div class="container">
+    <div class="methodology">
+      <div class="kicker">Verification method</div>
+      <h2>Evidence first. Claims stay labeled.</h2>
+      <div class="method-grid">
+        <div class="method-item"><h3>01 · Architecture</h3><p>Prefer client-side/E2EE encryption, local operation, self-hosting, direct transfer, and designs that minimize provider access to plaintext.</p></div>
+        <div class="method-item"><h3>02 · Privacy</h3><p>Check IP collection, cookies, analytics, fingerprints, technical metadata, retention, deletion, data sharing, and monetization.</p></div>
+        <div class="method-item"><h3>03 · Software transparency</h3><p>Look for complete source, public repositories, reproducible builds, signed releases, dependency visibility, and production-source correspondence.</p></div>
+        <div class="method-item"><h3>04 · Independent assurance</h3><p>Prefer named auditors, dated penetration tests, security assessments, certifications, public findings, and remediation evidence.</p></div>
+        <div class="method-item"><h3>05 · Operational reality</h3><p>A public cloud instance can differ from its source repository. Production configuration, logs, backups, and infrastructure need separate evidence.</p></div>
+        <div class="method-item"><h3>06 · No absolute promises</h3><p>No honest checklist can prove a service is attack-proof, malware-proof, backdoor-free, or perfectly private forever. Such claims are marked as not certifiable.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="cta">
+      <div><h2>For maximum privacy, favor user-controlled tools.</h2><p>When the file is highly sensitive, reduce the number of organizations that ever handle it. Local or self-hosted tools usually beat a hosted SaaS on this dimension.</p></div>
+      <a class="btn primary" href="#services">Browse the catalog ↑</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-grid">
+    <div><strong style="color:#dbe3f4">Private Transfer Guide</strong><p>Static, no-analytics reference page. Built for GitHub Pages. No external JavaScript, fonts, images, or tracking services are required.</p></div>
+    <div><strong style="color:#dbe3f4">Quick links</strong><p><a href="#groups">Groups</a><br><a href="#services">Services</a><br><a href="#compare">Comparison</a></p></div>
+    <div><strong style="color:#dbe3f4">Scope</strong><p>Verification snapshot: 29 August 2026.<br>Always re-check provider documentation before a sensitive transfer.</p></div>
+  </div>
+</footer>
+
+<script>
+const services = [
+{rank:1,group:'A',name:'OnionShare',domain:'onionshare.org',icon:'OS',fit:'closest',free:true,flags:['no-login','e2ee','open','local','temporary'],summary:'Local-first file sharing over Tor. Your computer can act as the temporary server, minimizing reliance on a third-party storage provider.',best:'High-sensitivity sharing where anonymity and user control matter more than convenience.',url:'https://onionshare.org/',guide:'https://docs.onionshare.org/',source:'https://github.com/onionshare/onionshare',matrix:{login:'No account',enc:'Tor + local control',track:'No analytics claim',meta:'Local-controlled',open:'Open source',local:'Yes',audit:'Public project review',free:'Yes'},evidence:[['Local operation','good','Runs from the user’s computer as the sharing service.'],['Tor anonymity','good','Uses Tor onion services for anonymous access.'],['Open source','good','Public source code and project documentation.'],['Digital release verification','good','Project publishes signed release artifacts/documentation.'],['Cloud dependence','good','No mandatory third-party cloud storage for the core model.'],['Independent audit','unknown','No current service-wide third-party audit was established here.']]},
+{rank:2,group:'A',name:'LocalSend',domain:'localsend.org',icon:'LS',fit:'closest',free:true,flags:['no-login','e2ee','open','local'],summary:'Open-source, end-to-end encrypted file transfer on the local network with no account, no Internet, and no central server requirement.',best:'Private transfers between nearby devices when you do not need a public Internet link.',url:'https://localsend.org/',guide:'https://localsend.org/',source:'https://github.com/localsend/localsend',matrix:{login:'No account',enc:'E2EE / HTTPS',track:'0 ads / trackers claim',meta:'LAN only',open:'Open source',local:'Yes',audit:'Community review',free:'Yes'},evidence:[['No account','good','Official site states no account and no login.'],['No Internet','good','Designed to work completely offline on the local network.'],['No third-party server','good','Core transfer stays on the local network.'],['Open source','good','Public source repository.'],['Tracking','claim','Official site states 0 ads or trackers.'],['Independent audit','unknown','No service-wide independent audit was established here.']]},
+{rank:3,group:'A',name:'croc',domain:'github.com/schollz/croc',icon:'CR',fit:'closest',free:true,flags:['no-login','e2ee','open','local','temporary'],summary:'Open-source E2EE transfer with PAKE, live peer transfer, optional encrypted temporary storage, and self-hostable relay/storage components.',best:'A flexible security tool when CLI/Web workflows and self-hosting are acceptable.',url:'https://github.com/schollz/croc',guide:'https://github.com/schollz/croc#usage',source:'https://github.com/schollz/croc',matrix:{login:'No account',enc:'PAKE + E2EE',track:'Relay metadata possible',meta:'Operational metadata',open:'Open source',local:'Yes / self-host',audit:'Public code review',free:'Yes'},evidence:[['E2EE','good','PAKE establishes a secret key for end-to-end encryption.'],['Temporary storage','good','Stored mode supports expiration and download limits.'],['Self-hosting','good','Relay and stored-service components can be self-hosted.'],['Open source','good','Public GitHub repository.'],['Metadata minimization','partial','Relays/storage can still observe operational metadata.'],['Independent audit','unknown','No current independent service-wide audit was established here.']]},
+{rank:4,group:'A',name:'Magic Wormhole',domain:'magic-wormhole.readthedocs.io',icon:'MW',fit:'closest',free:true,flags:['no-login','e2ee','open','local'],summary:'Open-source secure transfer protocol using short-lived wormhole codes and PAKE. A relay/mailbox service coordinates peers but cannot replace the E2EE trust model.',best:'Secure Internet transfer between two devices when a public link is not required.',url:'https://github.com/magic-wormhole/magic-wormhole',guide:'https://magic-wormhole.readthedocs.io/',source:'https://github.com/magic-wormhole/magic-wormhole',matrix:{login:'No account',enc:'PAKE + E2EE',track:'Relay metadata possible',meta:'Timing / size / IP possible',open:'Open source',local:'Self-hostable components',audit:'Public protocol review',free:'Yes'},evidence:[['Open source','good','Public implementation and protocol documentation.'],['E2EE','good','Short code + PAKE establish secure record channels.'],['Relay visibility','partial','Relay/mailbox infrastructure can observe connection metadata.'],['Tor option','partial','Tor can be used to reduce IP exposure.'],['No account','good','Protocol does not require an account identity.'],['Independent audit','unknown','No current broad service audit established here.']]},
+{rank:5,group:'B',name:'Send.vis.ee',domain:'send.vis.ee',icon:'SV',fit:'strong',free:true,flags:['no-login','e2ee','open','temporary'],summary:'Hosted instance of Mozilla Send-family software with browser-side AES-GCM encryption, encrypted file metadata, temporary links, and no account requirement.',best:'Simple anonymous-style browser sharing with strong client-side encryption.',url:'https://send.vis.ee/',guide:'https://github.com/timvisee/send',source:'https://github.com/timvisee/send',matrix:{login:'No account',enc:'Client AES-GCM',track:'Production logging unverified',meta:'Encrypted file metadata; service metadata remains',open:'Open source',local:'Self-host possible',audit:'No current service audit found',free:'Yes'},evidence:[['Client encryption','good','Files are encrypted in the browser before upload.'],['File metadata encryption','good','Send encrypts file metadata separately.'],['Open source','good','Public source repository.'],['Temporary storage','good','Instance is configured for limited lifetimes/downloads.'],['Production logging','unknown','Source does not prove exactly what the live public instance logs.'],['Independent audit','unknown','No current independent public audit of the live instance was established here.']]},
+{rank:6,group:'B',name:'Wormhole.app',domain:'wormhole.app',icon:'WH',fit:'strong',free:true,flags:['no-login','e2ee','temporary'],summary:'Privacy-oriented temporary sharing with browser-side AES-GCM encryption, encrypted metadata, secret-in-fragment links, and a mix of P2P/storage delivery.',best:'Easy browser sharing when strong client-side encryption is more important than self-hosting.',url:'https://wormhole.app/',guide:'https://wormhole.app/security',source:'https://github.com/webtorrent/wormhole-crypto',matrix:{login:'No account',enc:'Client E2EE',track:'No trackers claim',meta:'Encrypted file metadata + service metadata',open:'Crypto component open',local:'Not self-hosted equivalent',audit:'No app-specific audit found',free:'Yes'},evidence:[['Client-side E2EE','good','Official security page documents browser-side encryption.'],['File metadata encryption','good','Metadata is separately encrypted.'],['No trackers','claim','Official page states there are no trackers.'],['Third-party storage','partial','Hosted service uses external infrastructure for parts of the transfer path.'],['Open source','partial','Important crypto components are public; full service equivalence is not established.'],['Independent audit','unknown','No app-specific public audit was established here.']]},
+{rank:7,group:'B',name:'Lufi',domain:'github.com/ldidry/lufi',icon:'LF',fit:'strong',free:true,flags:['no-login','e2ee','open','temporary'],summary:'Open-source temporary file hosting with browser-side encryption and self-hosting. A notable limitation: basic file metadata such as filename, size and MIME type are not fully hidden.',best:'Self-hosted anonymous-style web sharing when the known metadata limitation is acceptable.',url:'https://github.com/ldidry/lufi',guide:'https://github.com/ldidry/lufi',source:'https://github.com/ldidry/lufi',matrix:{login:'No account',enc:'Browser-side E2EE',track:'Depends on deployment',meta:'Filename/size/MIME exposed',open:'Open source',local:'Yes / self-host',audit:'Community review',free:'Yes'},evidence:[['Browser encryption','good','Files are encrypted/decrypted in the browser.'],['Self-hosting','good','Project is designed to be self-hosted.'],['Open source','good','Public GitHub source.'],['Metadata','fail','Filename, file size and MIME type are not encrypted.'],['Tracking','partial','Depends heavily on the operator/deployment.'],['Independent audit','unknown','No current broad independent audit was established here.']]},
+{rank:8,group:'C',name:'MyAirBridge',domain:'myairbridge.com',icon:'MA',fit:'strong',free:true,flags:['no-login','e2ee','temporary'],summary:'Commercial transfer service with account-free basic transfers, short free expiry, optional E2EE, encrypted transport, and explicit no-tracking/no-selling claims.',best:'Convenient hosted sharing when you want a privacy-oriented commercial service rather than a self-hosted tool.',url:'https://www.myairbridge.com/en/',guide:'https://info.myairbridge.com/en/faq',source:'https://info.myairbridge.com/en/privacy',matrix:{login:'Basic use: no account',enc:'E2EE on paid plan',track:'No tracking claim',meta:'Operational metadata necessary',open:'Closed service',local:'No',audit:'SSL Labs A+ transport',free:'Yes'},evidence:[['No tracking','claim','Provider explicitly says it does not support user monitoring or tracking.'],['No selling','claim','Provider says data is not shared or sold.'],['E2EE','good','Optional end-to-end encryption is available on paid tiers.'],['Free expiry','good','Provider documents short free transfer expiry.'],['Open source','fail','Hosted commercial implementation is not fully open source.'],['Independent audit','unknown','No current independent privacy/security audit of the service was established here.']]},
+{rank:9,group:'C',name:'Pixeldrain',domain:'pixeldrain.com',icon:'PD',fit:'mixed',free:true,flags:['no-login','temporary'],summary:'Convenient temporary file hosting with a relatively privacy-conscious public posture, but operational IP information and automated content processing prevent a zero-metadata interpretation.',best:'General-purpose file sharing when you value simplicity more than strict anonymity or zero processing.',url:'https://pixeldrain.com/',guide:'https://pixeldrain.com/about',source:'https://pixeldrain.com/abuse',matrix:{login:'Not required for sharing',enc:'Server-side / not zero-knowledge',track:'No trackers claim',meta:'IP + operational metadata',open:'Closed service',local:'No',audit:'No current independent audit found',free:'Yes'},evidence:[['No tracking cookies','claim','Public material indicates no tracking cookies/fingerprinting.'],['IP information','fail','Service retains/uses IP information for operational/abuse purposes.'],['Automated scanning','partial','Content can be processed for abuse/safety controls.'],['Temporary behavior','partial','Deletion depends on inactivity rather than a simple short fixed lifetime.'],['E2EE','fail','Not a client-side zero-knowledge service.'],['Independent audit','unknown','No current independent audit was established here.']]},
+{rank:10,group:'D',name:'Filemail',domain:'filemail.com',icon:'FM',fit:'mixed',free:true,flags:['no-login','e2ee','temporary','audit'],summary:'Mature commercial transfer platform with E2EE, AES-256, malware/security controls, and third-party penetration testing—while still collecting operational metadata such as IP/device/activity data.',best:'Security-conscious business transfer where anonymity is not the primary goal.',url:'https://www.filemail.com/',guide:'https://www.filemail.com/security/end-to-end-encryption',source:'https://support.filemail.com/en/articles/354393-how-secure-is-filemail',matrix:{login:'Basic use varies',enc:'E2EE available',track:'Operational activity tracking',meta:'IP/device/location/activity',open:'Closed service',local:'No',audit:'Third-party testing',free:'Yes'},evidence:[['E2EE','good','Current documentation describes device-side encryption for E2EE transfers.'],['Security testing','good','Provider documents independent penetration/security testing.'],['Malware controls','good','Provider documents security and scanning controls.'],['Metadata','fail','Operational transfer/download information is tracked.'],['No tracking','fail','Operational activity tracking is part of the service model.'],['Open source','fail','Core hosted service is not fully open source.']]},
+{rank:11,group:'D',name:'TransferNow',domain:'transfernow.net',icon:'TN',fit:'mixed',free:true,flags:['no-login','temporary','audit'],summary:'Mature commercial service with TLS 1.3+, AES-256, antivirus scanning, security testing and optional customer-controlled encryption, but extensive operational/cookie analytics conflicts with strict no-tracking goals.',best:'Professional/business transfer when security assurance and malware controls outweigh anonymity.',url:'https://www.transfernow.net/',guide:'https://www.transfernow.net/en/explore/security',source:'https://www.transfernow.net/en/cookies',matrix:{login:'No account for basic send',enc:'AES-256 / optional SSE-C',track:'Tracking/analytics present',meta:'Operational metadata',open:'Closed service',local:'No',audit:'Security testing / Synacktiv',free:'Yes'},evidence:[['Security controls','good','Provider documents TLS, AES-256, antivirus, and security testing.'],['Independent testing','good','Provider names Synacktiv among security testing/audit work.'],['Tracking','fail','Cookie/analytics infrastructure is documented.'],['IP/security logs','fail','Operational security events can include IP information.'],['Open source','fail','Hosted service is not fully open source.'],['No metadata','fail','Transfer history and operational metadata exist.']]},
+{rank:12,group:'D',name:'Tresorit Send',domain:'send.tresorit.com',icon:'TS',fit:'mixed',free:true,flags:['no-login','e2ee','temporary','audit'],summary:'Enterprise-grade encrypted file sending with strong client-side encryption and mature security assurance, but email/identity association, metadata collection and non-open-source Send implementation conflict with your strict model.',best:'High-security professional sharing when enterprise controls matter more than anonymity or open verification.',url:'https://send.tresorit.com/',guide:'https://support.tresorit.com/hc/en-us/articles/360012183493-Tresorit-Send-FAQ',source:'https://tresorit.com/security',matrix:{login:'No account required',enc:'Client-side E2EE',track:'Operational telemetry/policy',meta:'Email + service metadata',open:'Send itself not fully open',local:'No',audit:'Company-wide testing/certification',free:'Limited/basic'},evidence:[['Client-side encryption','good','Tresorit documents strong client-side encryption/E2EE.'],['Enterprise assurance','good','Tresorit documents certification and independent security testing across its platform.'],['Email association','fail','Send workflow associates a sender email with the transfer.'],['Metadata','fail','Service retains operational metadata beyond file ciphertext.'],['Open-source Send','fail','Tresorit has said an open-source release of Send is on its roadmap.'],['Send-specific audit','unknown','A dedicated public Send-specific audit was not established here.']]}
+];
+
+const serviceGrid=document.getElementById('serviceGrid');
+const compareBody=document.getElementById('compareBody');
+const empty=document.getElementById('empty');
+const search=document.getElementById('search');
+const groupFilter=document.getElementById('groupFilter');
+const fitFilter=document.getElementById('fitFilter');
+let chip='all';
+
+function statusBadge(s){return `<span class="badge ${s}">${s==='good'?'PASS':s==='claim'?'PROVIDER CLAIM':s==='partial'?'PARTIAL':s==='fail'?'FAIL':'UNVERIFIED'}</span>`}
+function serviceCard(s){
+  const chipNames=s.flags.map(f=>f.replace('no-login','No login').replace('e2ee','E2EE').replace('open','Open source').replace('local','Local/self-controlled').replace('temporary','Temporary').replace('audit','Independent assurance'));
+  return `<article class="service-card" data-group="${s.group}" data-fit="${s.fit}" data-flags="${s.flags.join(' ')}" data-search="${(s.name+' '+s.domain+' '+s.summary+' '+s.best+' '+s.evidence.map(e=>e.join(' ')).join(' ')).toLowerCase()}">
+    <div class="service-head"><div class="service-title"><div class="service-icon">${s.icon}</div><div><div class="rank">#${s.rank} · Group ${s.group}</div><h3>${s.name}</h3><div class="url">${s.domain}</div></div></div><span class="badge ${s.fit==='closest'?'good':s.fit==='strong'?'claim':'partial'}">${s.fit==='closest'?'Closest fit':s.fit==='strong'?'Strong / conditional':'Mixed / compromise'}</span></div>
+    <div class="tags">${chipNames.map(x=>`<span class="tag">${x}</span>`).join('')}</div>
+    <p class="service-summary">${s.summary}</p>
+    <div class="matrix">${Object.entries({Login:s.matrix.login,Encryption:s.matrix.enc,Tracking:s.matrix.track,Metadata:s.matrix.meta}).map(([k,v])=>`<div class="cell"><small>${k}</small><strong>${v}</strong></div>`).join('')}</div>
+    <details class="details"><summary>Evidence, limits &amp; official sources</summary>
+      <p><strong>Best use:</strong> ${s.best}</p>
+      <div class="evidence">${s.evidence.map(e=>`<div class="evidence-row"><span>${e[0]}<br><span style="color:var(--faint)">${e[2]}</span></span>${statusBadge(e[1])}</div>`).join('')}</div>
+      <div class="sources"><a href="${s.url}" target="_blank" rel="noopener noreferrer">Official site</a><a href="${s.guide}" target="_blank" rel="noopener noreferrer">Official guide</a><a href="${s.source}" target="_blank" rel="noopener noreferrer">Official source / security</a></div>
+    </details>
+    <div class="action-row"><a class="btn primary" href="${s.url}" target="_blank" rel="noopener noreferrer">Open service ↗</a><a class="btn" href="${s.guide}" target="_blank" rel="noopener noreferrer">Guide ↗</a></div>
+  </article>`;
+}
+function matches(s){
+  const q=search.value.trim().toLowerCase();
+  if(q && !(s.name+' '+s.domain+' '+s.summary+' '+s.best+' '+s.evidence.map(e=>e.join(' ')).join(' ')).toLowerCase().includes(q)) return false;
+  if(groupFilter.value!=='all' && s.group!==groupFilter.value) return false;
+  if(fitFilter.value!=='all' && s.fit!==fitFilter.value) return false;
+  if(chip!=='all' && !s.flags.includes(chip)) return false;
+  return true;
+}
+function render(){
+  const filtered=services.filter(matches);
+  serviceGrid.innerHTML=filtered.map(serviceCard).join('');
+  empty.classList.toggle('hidden',filtered.length>0);
+}
+function renderCompare(){
+  compareBody.innerHTML=services.map(s=>`<tr><td class="svc">${s.rank}. ${s.name}</td><td>Group ${s.group}</td><td>${s.matrix.login}</td><td>${s.matrix.enc}</td><td>${s.matrix.track}</td><td>${s.matrix.meta}</td><td>${s.matrix.open}</td><td>${s.matrix.local}</td><td>${s.matrix.audit}</td><td>${s.matrix.free}</td></tr>`).join('');
+}
+[search,groupFilter,fitFilter].forEach(el=>el.addEventListener('input',render));
+document.querySelectorAll('[data-chip]').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('[data-chip]').forEach(b=>b.classList.remove('active'));btn.classList.add('active');chip=btn.dataset.chip;render()}));
+
+document.getElementById('themeBtn').addEventListener('click',()=>{
+  const light=document.body.dataset.theme==='light';
+  if(light){delete document.body.dataset.theme;document.documentElement.style.setProperty('--bg','#070b14');document.documentElement.style.setProperty('--panel','#0d1424');document.querySelector('meta[name=theme-color]').setAttribute('content','#0b1020');}
+  else{document.body.dataset.theme='light';document.documentElement.style.setProperty('--bg','#f5f7fb');document.documentElement.style.setProperty('--panel','#ffffff');document.documentElement.style.setProperty('--panel2','#eef2f8');document.documentElement.style.setProperty('--panel3','#f7f9fc');document.documentElement.style.setProperty('--text','#111827');document.documentElement.style.setProperty('--muted','#5b6474');document.documentElement.style.setProperty('--faint','#778096');document.documentElement.style.setProperty('--line','rgba(17,24,39,.10)');document.documentElement.style.setProperty('--shadow','0 18px 50px rgba(24,36,64,.10)');document.querySelector('meta[name=theme-color]').setAttribute('content','#f5f7fb');}
+});
+render();renderCompare();
+</script>
+</body>
+</html>
